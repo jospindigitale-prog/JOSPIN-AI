@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOSPIN AI — Créé par JOSPIN DIGITAL</title>
+
+<style>
+:root {
+  --bg: #080d19;
+  --panel: #101a2c;
+  --panel2: #17243a;
+  --text: #f4f7ff;
+  --muted: #9baac2;
+  --blue: #4388ff;
+  --purple: #875cff;
+  --border: rgba(255,255,255,.09);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  background: #0c1424;
+  border-right: 1px solid var(--border);
+  padding: 22px 15px;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+.logo {
+  width: 42px; height: 42px;
+  border-radius: 14px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg,var(--blue),var(--purple));
+  font-size: 21px;
+}
+.new-chat, .nav-button {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.new-chat { background: linear-gradient(120deg,#2869d9,#7049d5); }
+.nav-title {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 24px 8px 12px;
+  text-transform: uppercase;
+}
+.sidebar-bottom {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 12px 5px;
+}
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  height: 66px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+}
+.topbar strong { font-size: 15px; }
+.plan {
+  background: #1c2b47;
+  color: #9fc1ff;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 12px;
+}
+.content {
+  width: min(900px, 100%);
+  margin: auto;
+  padding: 35px 22px;
+  flex: 1;
+}
+.welcome { text-align: center; margin: 35px 0 30px; }
+.welcome h1 {
+  font-size: clamp(28px,5vw,43px);
+  margin-bottom: 12px;
+}
+.gradient {
+  background: linear-gradient(90deg,#63a5ff,#b18aff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.welcome p { color: var(--muted); line-height: 1.6; }
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin: 30px 0;
+}
+.tool {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 18px 10px;
+  color: white;
+  cursor: pointer;
+  text-align: center;
+}
+.tool:hover, .nav-button:hover {
+  border-color: var(--blue);
+  background: var(--panel2);
+}
+.tool span { display: block; font-size: 25px; margin-bottom: 10px; }
+.tool small { color: var(--muted); }
+.messages { display: flex; flex-direction: column; gap: 15px; }
+.message {
+  padding: 15px 17px;
+  border-radius: 15px;
+  line-height: 1.6;
+  max-width: 85%;
+  white-space: pre-wrap;
+}
+.user {
+  align-self: flex-end;
+  background: #203d70;
+}
+.assistant {
+  align-self: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.composer {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(transparent,var(--bg) 18%);
+  padding: 18px 22px 25px;
+}
+.composer-inner {
+  max-width: 850px;
+  margin: auto;
+  background: var(--panel);
+  border: 1px solid #34435d;
+  border-radius: 18px;
+  padding: 12px;
+}
+#prompt {
+  width: 100%;
+  min-height: 55px;
+  resize: vertical;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  padding: 8px;
+}
+.composer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.actions-left { display: flex; gap: 8px; }
+.action {
+  border: 0;
+  background: var(--panel2);
+  color: white;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.send {
+  background: linear-gradient(120deg,var(--blue),var(--purple));
+  padding: 11px 19px;
+}
+#photo { display: none; }
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #7888a2;
+  padding-top: 12px;
+}
+@media(max-width:700px) {
+  .sidebar { width: 65px; padding: 15px 8px; }
+  .brand { justify-content: center; }
+  .brand-name, .nav-title, .nav-label, .sidebar-bottom { display: none; }
+  .new-chat, .nav-button { text-align: center; padding: 13px 4px; }
+  .tools { grid-template-columns: repeat(2,1fr); }
+  .content { padding: 15px 12px; }
+  .topbar { padding: 0 14px; }
+  .message { max-width: 95%; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">✦</div>
+      <span class="brand-name">JOSPIN AI</span>
+    </div>
+
+    <button class="new-chat" onclick="newChat()">＋ <span class="nav-label">Nouveau chat</span></button>
+
+    <div class="nav-title">Menu principal</div>
+    <button class="nav-button" onclick="newChat()">💬 <span class="nav-label">Discussion</span></button>
+    <button class="nav-button" onclick="chooseTool('Images')">🎨 <span class="nav-label">Créer une image</span></button>
+    <button class="nav-button" onclick="chooseTool('Photos')">📷 <span class="nav-label">Modifier une photo</span></button>
+    <button class="nav-button" onclick="chooseTool('Logos')">✳️ <span class="nav-label">Créer un logo</span></button>
+    <button class="nav-button" onclick="chooseTool('Vidéos')">🎬 <span class="nav-label">Créer une vidéo</span></button>
+
+    <div class="nav-title">Mon compte</div>
+    <button class="nav-button" onclick="alert('Espace FREE et PREMIUM à connecter.')">👑 <span class="nav-label">FREE / PREMIUM</span></button>
+
+    <div class="sidebar-bottom">
+      JOSPIN AI<br>
+      Créé par JOSPIN DIGITAL
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <strong>JOSPIN AI <span style="color:#8ca9d7">✦</span></strong>
+      <span class="plan">FREE VERSION</span>
+    </header>
+
+    <section class="content">
+      <div class="welcome" id="welcome">
+        <h1>Bienvenue sur <span class="gradient">JOSPIN AI</span></h1>
+        <p>Votre assistant intelligent pour apprendre, créer,<br>
+        imaginer et développer vos projets.</p>
+      </div>
+
+      <div class="tools" id="tools">
+        <button class="tool" onclick="chooseTool('Discussion')">
+          <span>💬</span>Discussion<br><small>Poser une question</small>
+        </button>
+        <button class="tool" onclick="chooseTool('Images')">
+          <span>🎨</span>Images<br><small>Créer une image</small>
+        </button>
+        <button class="tool" onclick="chooseTool('Photos')">
+          <span>📷</span>Photos<br><small>Modifier une photo</small>
+        </button>
+        <button class="tool" onclick="chooseTool('Logos')">
+          <span>✳️</span>Logos<br><small>Créer un logo</small>
+        </button>
+      </div>
+
+      <div class="messages" id="messages"></div>
+    </section>
+
+    <section class="composer">
+      <div class="composer-inner">
+        <textarea id="prompt" placeholder="Posez votre question à JOSPIN AI..."></textarea>
+        <div class="composer-actions">
+          <div class="actions-left">
+            <button class="action" onclick="document.getElementById('photo').click()">＋ Photo</button>
+            <input id="photo" type="file" accept="image/*" onchange="showPhoto(event)">
+            <button class="action" onclick="speakText()">🎤</button>
+          </div>
+          <button class="action send" onclick="sendMessage()">Envoyer ↑</button>
+        </div>
+      </div>
+      <div class="footer">JOSPIN AI peut faire des erreurs. Vérifiez les informations importantes.<br>
+      Créé par JOSPIN DIGITAL © 2026</div>
+    </section>
+  </main>
+</div>
+
+<script>
+const promptBox = document.getElementById("prompt");
+const messages = document.getElementById("messages");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  messages.appendChild(div);
+}
+
+function sendMessage() {
+  const text = promptBox.value.trim();
+  if (!text) return;
+
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("tools").style.display = "none";
+  addMessage(text, "user");
+  promptBox.value = "";
+
+  addMessage(
+    "Votre message est bien affiché dans JOSPIN AI. Le moteur d'intelligence artificielle n'est pas encore connecté. Nous allons le connecter dans la prochaine étape.",
+    "assistant"
+  );
+}
+
+function newChat() {
+  messages.innerHTML = "";
+  document.getElementById("welcome").style.display = "block";
+  document.getElementById("tools").style.display = "grid";
+  promptBox.value = "";
+}
+
+function chooseTool(tool) {
+  promptBox.value = tool === "Discussion"
+    ? ""
+    : "Je souhaite utiliser l'outil " + tool + ".";
+  promptBox.focus();
+}
+
+function showPhoto(event) {
+  const file = event.target.files[0];
+  if (file) {
+    addMessage("Photo sélectionnée : " + file.name, "user");
+    addMessage("L'importation est prête dans l'interface. La fonction d'analyse et de modification sera connectée au moteur d'IA.", "assistant");
+  }
+}
+
+function speakText() {
+  if (!("webkitSpeechRecognition" in window || "SpeechRecognition" in window)) {
+    alert("La reconnaissance vocale n'est pas disponible dans ce navigateur.");
+    return;
+  }
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = new SpeechRecognition();
+  recognition.lang = "fr-FR";
+  recognition.onresult = event => {
+    promptBox.value = event.results[0][0].transcript;
+  };
+  recognition.start();
+}
+
+promptBox.addEventListener("keydown", function(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+</script>
+</body>
+</html>
