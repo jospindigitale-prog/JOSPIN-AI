@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOSPIN AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080b19;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px;
+    background: #10152c;
+    border-bottom: 1px solid #292e50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.welcome h1 {
+    color: #a78bfa;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    color: #b8bdd0;
+    font-size: 16px;
+}
+
+.chat {
+    background: #11172e;
+    border: 1px solid #292e50;
+    border-radius: 18px;
+    min-height: 350px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.user {
+    background: #37306b;
+    margin-left: 25px;
+}
+
+.bot {
+    background: #202945;
+    margin-right: 25px;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+    background: #171e39;
+    padding: 12px;
+    border-radius: 15px;
+    border: 1px solid #44416f;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: white;
+    background: #7955dc;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #9675f5;
+}
+
+.mic {
+    background: #26304e;
+}
+
+footer {
+    text-align: center;
+    color: #777f9c;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media(max-width: 500px) {
+    .welcome h1 {
+        font-size: 30px;
+    }
+
+    .input-area {
+        gap: 5px;
+        padding: 7px;
+    }
+
+    button {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ JOSPIN AI</div>
+    <span>Ton assistant intelligent</span>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>✦ JOSPIN AI</h1>
+        <p>Ton assistant intelligent, partout dans le monde.</p>
+    </div>
+
+    <div class="chat" id="chat">
+        <div class="message bot">
+            Bonjour ! Bienvenue sur JOSPIN AI.
+            Comment puis-je t'aider aujourd'hui ?
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Écris ton message ici..."
+        >
+
+        <button class="mic" onclick="startVoice()">
+            🎤
+        </button>
+
+        <button onclick="sendMessage()">
+            Envoyer
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 JOSPIN DIGITAL — JOSPIN AI
+</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("userInput");
+
+function addMessage(text, type) {
+    const message = document.createElement("div");
+    message.className = "message " + type;
+    message.textContent = text;
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    setTimeout(() => {
+        const response = getResponse(text);
+        addMessage(response, "bot");
+    }, 600);
+}
+
+function getResponse(text) {
+    const question = text.toLowerCase();
+
+    if (question.includes("bonjour") ||
+        question.includes("salut")) {
+        return "Bonjour ! Bienvenue sur JOSPIN AI. Que puis-je faire pour toi ?";
+    }
+
+    if (question.includes("ton nom")) {
+        return "Je suis JOSPIN AI, ton assistant intelligent.";
+    }
+
+    if (question.includes("jospin")) {
+        return "JOSPIN DIGITAL ! Merci de visiter notre assistant intelligent.";
+    }
+
+    if (question.includes("qui es-tu")) {
+        return "Je suis JOSPIN AI, un assistant numérique créé pour aider les utilisateurs.";
+    }
+
+    if (question.includes("merci")) {
+        return "Avec plaisir ! Merci d'utiliser JOSPIN AI.";
+    }
+
+    return "Merci pour ton message ! Je suis JOSPIN AI. Cette version de démonstration ne possède pas encore de connexion à un véritable moteur d'intelligence artificielle.";
+}
+
+input.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+
+function startVoice() {
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("La reconnaissance vocale n'est pas disponible sur ce navigateur.");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "fr-FR";
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        input.value = event.results[0][0].transcript;
+        sendMessage();
+    };
+
+    recognition.onerror = function() {
+        alert("Impossible de reconnaître ta voix. Réessaie.");
+    };
+}
+
+</script>
+
+</body>
+</html>
