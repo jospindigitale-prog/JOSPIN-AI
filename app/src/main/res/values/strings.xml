@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Jospin AI</string>
+    <string name="jospin_digital_brand">Jospin Digital</string>
+    <string name="loading_subtitle">Connexion à Jospin AI…</string>
+    <string name="error_offline_title">Pas de connexion Internet</string>
+    <string name="error_offline_message">Vérifiez votre connexion Wi-Fi ou données mobiles puis réessayez pour accéder à Jospin AI.</string>
+    <string name="error_load_title">Impossible de charger Jospin AI</string>
+    <string name="error_load_message">Une erreur réseau est survenue lors du chargement de la page. Veuillez réessayer.</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_reload">Actualiser</string>
+    <string name="cd_jospin_robot">Robot assistant Jospin AI</string>
+    <string name="download_started">Téléchargement démarré</string>
+    <string name="download_failed">Impossible de lancer le téléchargement</string>
+    <string name="external_link_unavailable">Aucune application disponible pour ouvrir ce lien</string>
+</resources>
