@@ -1,0 +1,9 @@
+workflows:
+android-workflow:
+name: Android Workflow
+scripts:
+- name: Build Android APK
+script: ./gradlew assembleDebug
+artifacts:
+- app/build/outputs/apk/debug/app-debug.apk
+Une fois que c'est fait, dis-le-moi.
